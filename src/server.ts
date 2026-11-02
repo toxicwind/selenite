@@ -98,6 +98,29 @@ server.tool(
   },
 )
 
-const transport = new StdioServerTransport()
-await server.connect(transport)
-console.error("selenite server running on stdio")
+if (process.env.SELENITE_PORT) {
+  // HTTP lane — every tool callable as plain API (taas shape: /mcp + /health)
+  const { StreamableHTTPServerTransport } = await import("@modelcontextprotocol/sdk/server/streamableHttp.js")
+  const http = Bun.serve({
+    port: Number(process.env.SELENITE_PORT),
+    async fetch(req) {
+      const url = new URL(req.url)
+      if (url.pathname === "/health") return Response.json({ ok: true, service: "selenite" })
+      if (url.pathname === "/mcp") {
+        try {
+          const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })
+          await server.connect(transport)
+          return await transport.handleRequest(req)
+        } catch (e) {
+          return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32603, message: String(e instanceof Error ? e.message : e) } }, { status: 500 })
+        }
+      }
+      return new Response("not found", { status: 404 })
+    },
+  })
+  console.error(`selenite server on http://127.0.0.1:${process.env.SELENITE_PORT}/mcp`)
+} else {
+  const transport = new StdioServerTransport()
+  await server.connect(transport)
+  console.error("selenite server running on stdio")
+}
