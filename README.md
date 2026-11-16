@@ -4,7 +4,7 @@
 
 ### Transparent capture/inspect MCP — PacketProwler + Loggy traffic, agent-callable, focus-free
 
-[![estate](https://img.shields.io/badge/toxicwind-estate-blue?style=for-the-badge)](https://github.com/toxicwind) ![geode](https://img.shields.io/badge/pen-geode-purple?style=for-the-badge) ![MCP](https://img.shields.io/badge/MCP-server-orange?style=for-the-badge)
+[![Pens](https://img.shields.io/badge/toxicwind-Pens-blue?style=for-the-badge)](https://github.com/toxicwind) ![geode](https://img.shields.io/badge/pen-geode-purple?style=for-the-badge) ![MCP](https://img.shields.io/badge/MCP-server-orange?style=for-the-badge)
 
 </div>
 
@@ -36,4 +36,4 @@ bun install && bun test          # hermetic fixtures, 5 tests
 bun src/server.ts                # stdio MCP
 ```
 
-Registered as thresher upstream `selenite` (stdio). BSD-style estate rules apply: never commit captures — they carry session cookies.
+Registered as thresher upstream `selenite` (stdio). BSD-style Pens rules apply: never commit captures — they carry session cookies.

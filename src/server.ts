@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * selenite — transparent capture/inspect MCP for the estate.
+ * selenite — transparent capture/inspect MCP for the Pens.
  *
  * The bridge to the architect's capture stack: PacketProwler + Loggy
  * (Firefox extensions) export HAR/JSONL; files ARE the interface — they land

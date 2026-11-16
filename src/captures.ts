@@ -1,5 +1,5 @@
 /**
- * selenite — transparent capture/inspect for the estate.
+ * selenite — transparent capture/inspect for the Pens.
  *
  * captures.ts — the HAR/JSONL drop-dir interface. Files ARE the interface:
  * whatever captured them (PacketProwler, Loggy extension, adb pull) is
@@ -21,7 +21,7 @@ export interface CaptureFile {
 }
 
 export function dropDirs(root: string): { incoming: string, done: string } {
-  // estate loggy-bridge SSOT: ~/.cache/shingle/loggy-{incoming,done}
+  // Pens loggy-bridge SSOT: ~/.cache/shingle/loggy-{incoming,done}
   return { incoming: join(root, "loggy-incoming"), done: join(root, "loggy-done") }
 }
 

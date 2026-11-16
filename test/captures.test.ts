@@ -26,7 +26,7 @@ let dir = "";
 
 beforeAll(() => {
   dir = mkdtempSync(join(tmpdir(), "selenite-test-"));
-  // estate loggy-bridge SSOT dir names
+  // Pens loggy-bridge SSOT dir names
   mkdirSync(join(dir, "loggy-incoming"));
   mkdirSync(join(dir, "loggy-done"));
   writeFileSync(join(dir, "loggy-incoming", "20261031T060000Z-pixel.har"), JSON.stringify(HAR));
