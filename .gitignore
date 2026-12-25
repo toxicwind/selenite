@@ -15,3 +15,4 @@ tau-test2.log
 tau-test3.log
 tau-test.log
 *.tmp
+node_modules/
